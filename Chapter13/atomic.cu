@@ -55,6 +55,10 @@ __global__ void AtomicMin(int *result, int *array_min)
 int main()
 {
     int *h_data = (int *)malloc(ARRAY_SIZE * sizeof(int));
+    if (h_data == NULL) {
+        fprintf(stderr, "Error: Failed to allocate host memory\n");
+        return 1;
+    }
     int *d_data;
     cudaMalloc((void **)&d_data, ARRAY_SIZE * sizeof(int));
 
@@ -66,21 +70,25 @@ int main()
     //------------ atomicAdd-------------
     int *d_result_add;
     cudaMalloc((void **)&d_result_add, sizeof(int));
+    cudaMemset(d_result_add, 0, sizeof(int));
     int h_result_add = 0;
 
     //------------ atomicSub-------------
     int *d_result_sub;
     cudaMalloc((void **)&d_result_sub, sizeof(int));
+    cudaMemset(d_result_sub, 0, sizeof(int));
     int h_result_sub = 0;
 
     //------------ atomicMax-------------
     int *d_result_max;
     cudaMalloc((void **)&d_result_max, sizeof(int));
+    cudaMemset(d_result_max, 0, sizeof(int));
     int h_result_max = 0;
 
     //------------ atomicMin-------------
     int *d_result_min;
     cudaMalloc((void **)&d_result_min, sizeof(int));
+    cudaMemset(d_result_min, 0, sizeof(int));
     int h_result_min = 0;
 
     cudaMemcpy(d_data, h_data, ARRAY_SIZE * sizeof(int), cudaMemcpyHostToDevice);
@@ -89,6 +97,7 @@ int main()
     AtomicSub<<<NUM_BLOCKS, NUM_THREADS>>>(d_result_sub, d_data);
     AtomicMax<<<NUM_BLOCKS, NUM_THREADS>>>(d_result_max, d_data);
     AtomicMin<<<NUM_BLOCKS, NUM_THREADS>>>(d_result_min, d_data);
+    cudaDeviceSynchronize();
 
     cudaMemcpy(&h_result_add, d_result_add, sizeof(int), cudaMemcpyDeviceToHost);
     cudaMemcpy(&h_result_sub, d_result_sub, sizeof(int), cudaMemcpyDeviceToHost);

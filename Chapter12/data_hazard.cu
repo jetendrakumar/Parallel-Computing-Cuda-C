@@ -29,6 +29,7 @@ int main()
    cudaMemcpy(d_array, h_array, sizeof(int) * ARRAY_SIZE, cudaMemcpyHostToDevice);
 
     sum<<<1, 4>>>(d_array);
+    cudaDeviceSynchronize();
 
     cudaFree(d_array);
 

@@ -47,4 +47,8 @@ int main(void)
   cudaMemcpy(d, d_d, n * sizeof(int), cudaMemcpyDeviceToHost);
   for (int i = 0; i < n; i++) 
     if (d[i] != r[i]) printf("Error: d[%d]!=r[%d] (%d, %d)n", i, i, d[i], r[i]);
+
+  cudaFree(d_d);
+
+  return 0;
 }

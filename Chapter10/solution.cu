@@ -8,6 +8,10 @@
 void pageableMemoryTest() {
     float *h_data, *d_data;
     h_data = (float *)malloc(SIZE * sizeof(float));
+    if (h_data == NULL) {
+        fprintf(stderr, "Error: Failed to allocate host memory\n");
+        return;
+    }
     cudaMalloc((void **)&d_data, SIZE * sizeof(float));
 
     cudaEvent_t start, stop;

@@ -21,6 +21,14 @@ int main() {
     h_b = (int *)malloc(N * sizeof(int));
     h_c = (int *)malloc(N * sizeof(int));
 
+    if (h_a == NULL || h_b == NULL || h_c == NULL) {
+        fprintf(stderr, "Error: Failed to allocate host memory\n");
+        free(h_a);
+        free(h_b);
+        free(h_c);
+        return 1;
+    }
+
     // Initialize host vectors with random values
     for (int i = 0; i < N; i++) {
         h_a[i] = rand() % 10;
