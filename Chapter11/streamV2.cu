@@ -51,6 +51,11 @@ int main()
 
     // Device pointer array
     float **d_a = (float **)malloc(nStreams * sizeof(float *));
+    if (d_a == NULL) {
+        fprintf(stderr, "Error: Failed to allocate host memory\n");
+        cudaFreeHost(a);
+        return 1;
+    }
     cudaStream_t stream[nStreams];
 
     cudaEvent_t startEvent, stopEvent;
@@ -83,7 +88,9 @@ int main()
     for (int i = 0; i < nStreams; ++i)
         checkCuda(cudaStreamDestroy(stream[i]));
 
-    cudaFree(d_a);
+    for (int i = 0; i < nStreams; ++i)
+        cudaFree(d_a[i]);
+    free(d_a);
     cudaFreeHost(a);
 
     return 0;
